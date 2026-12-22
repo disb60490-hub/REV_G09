@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 ICT Final Exam Revision Hub | Delta International School</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <!-- Canvas Confetti for Celebration -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Flashcard 3D Flip Utilities */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Subtle background dot grid */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(99, 102, 241, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-grid-pattern {
+      background-image: radial-gradient(rgba(129, 140, 248, 0.14) 1px, transparent 1px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 bg-grid-pattern min-h-screen flex flex-col transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Navigation & Gamification HUD -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-indigo-600 to-cyan-600 dark:from-indigo-400 dark:to-cyan-400 bg-clip-text text-transparent">
+              Grade 9 ICT Revision Hub
+            </h1>
+            <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+              Final Revision
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Delta International School • First Semester Final Exam Revision
+          </p>
+        </div>
+      </div>
+
+      <!-- Gamification Counters & Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- XP Badge -->
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 font-bold text-xs sm:text-sm shadow-xs" title="Total XP Earned">
+          <span>⚡</span>
+          <span id="xpCounter">0 XP</span>
+        </div>
+
+        <!-- Streak Badge -->
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-300 font-bold text-xs sm:text-sm shadow-xs" title="Current Correct Streak">
+          <span>🔥</span>
+          <span id="streakCounter">0</span>
+        </div>
+
+        <!-- Sound Toggle -->
+        <button id="soundToggleBtn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer" title="Toggle Sound Effects">
+          <svg id="soundOnIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="soundOffIcon" class="w-4 h-4 hidden text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer" title="Toggle Dark/Light Mode">
+          <svg id="moonIcon" class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 text-white p-6 sm:p-8 shadow-xl shadow-indigo-500/15 relative overflow-hidden">
+      <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+      <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-cyan-300/15 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-semibold">
+            <span>🚀 First Semester Final Exam Revision 2026–2027</span>
+            <span>•</span>
+            <span>54 Interactive Questions</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Master Web Design, E-Commerce &amp; Cybersecurity!
+          </h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            Master HTML Forms, CSS Styling, Responsive Web Design, E-Commerce, Online Transactions, and Cybersecurity with <strong>54 interactive questions</strong>!
+          </p>
+        </div>
+
+        <!-- Overall Mastery Progress Card -->
+        <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 min-w-[240px] shrink-0">
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-indigo-100 mb-1">
+            <span>Mastery Progress</span>
+            <span id="masteryPercent">0%</span>
+          </div>
+          <div class="w-full h-3 bg-black/25 rounded-full overflow-hidden mb-3">
+            <div id="masteryBar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-white/90">
+            <span>Solved: <strong id="solvedCount">0</strong> / <strong id="totalAvailableCount">54</strong></span>
+            <button onclick="resetAllProgress()" class="underline hover:text-amber-200 transition cursor-pointer">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Control Bar: Study Mode Tabs + Question Type Filter -->
+    <section class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Study Mode Switcher -->
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+            <span>1. Choose Study Mode</span>
+          </label>
+          <div class="inline-flex flex-wrap p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 gap-1">
+            <button onclick="setStudyMode('quiz')" id="mode-quiz" class="mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-emerald-600 text-white shadow-sm">
+              🎮 Interactive Quiz
+            </button>
+            <button onclick="setStudyMode('flashcards')" id="mode-flashcards" class="mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60">
+              🃏 Smart Flashcards
+            </button>
+            <button onclick="setStudyMode('bank')" id="mode-bank" class="mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60">
+              📚 Full Answer Sheet
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Type Filter Pills -->
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+            <span>2. Filter by Question Type</span>
+          </label>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="setSectionFilter('ALL')" data-sec="ALL" class="sec-pill px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 cursor-pointer">
+              All Questions (54)
+            </button>
+            <button onclick="setSectionFilter('MCQ')" data-sec="MCQ" class="sec-pill px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+              Multiple Choice (30)
+            </button>
+            <button onclick="setSectionFilter('TF')" data-sec="TF" class="sec-pill px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+              True / False (10)
+            </button>
+            <button onclick="setSectionFilter('MATCH')" data-sec="MATCH" class="sec-pill px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+              Matching (10)
+            </button>
+            <button onclick="setSectionFilter('BONUS')" data-sec="BONUS" class="sec-pill px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+              ⭐ Bonus (4)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 1: INTERACTIVE QUIZ ARENA                                        -->
+    <!-- ===================================================================== -->
+    <section id="view-quiz" class="space-y-5">
+      <!-- Quiz Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 px-5 py-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div class="flex items-center gap-3">
+          <span id="quizBadgeNumber" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+            Q1
+          </span>
+          <span id="quizBadgeSection" class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
+            Multiple Choice
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-400">
+            Question <span id="quizCurrentNum" class="text-indigo-600 dark:text-indigo-400 text-sm">1</span> of <span id="quizTotalNum">54</span>
+          </span>
+          <button onclick="shuffleCurrentDeck()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition cursor-pointer" title="Shuffle Questions">
+            🔀 Shuffle
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="quizCardContainer" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800 shadow-lg animate-pop">
+        <!-- Meta Tags -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span id="qLessonTag" class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-50 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">
+              U2 L3: Creating a Form with HTML
+            </span>
+            <span id="qMarksTag" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+              1 Mark
+            </span>
+          </div>
+          <span id="qSolvedIndicator" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+            ✓ Mastered
+          </span>
+        </div>
+
+        <!-- Question Text (Uses textContent safely so HTML tags display literally) -->
+        <h3 id="qPromptText" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug mb-5">
+          Loading question...
+        </h3>
+
+        <!-- Dynamic Diagram Container -->
+        <div id="qFigureContainer" class="hidden my-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 flex justify-center">
+        </div>
+
+        <!-- Answer Options Grid -->
+        <div id="qOptionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+          <!-- Buttons injected dynamically -->
+        </div>
+
+        <!-- Instant Feedback Banner -->
+        <div id="qFeedbackBanner" class="hidden mt-6 p-4 rounded-2xl border flex items-start gap-3 animate-pop">
+          <div id="qFeedbackIcon" class="text-2xl shrink-0">🎉</div>
+          <div class="flex-1">
+            <h4 id="qFeedbackTitle" class="font-extrabold text-sm sm:text-base">Correct!</h4>
+            <p id="qFeedbackDetail" class="text-xs sm:text-sm mt-0.5 opacity-90"></p>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Controls -->
+        <div class="mt-8 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+          <button onclick="prevQuizQuestion()" id="btnPrevQ" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer disabled:opacity-40">
+            ← Previous
+          </button>
+
+          <!-- Quick Question Jump Dots -->
+          <div class="hidden sm:flex items-center gap-1 overflow-x-auto max-w-md py-1" id="quizDotsContainer"></div>
+
+          <button onclick="nextQuizQuestion()" id="btnNextQ" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-indigo-500/20 transition cursor-pointer">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <!-- Completion Summary Card -->
+      <div id="quizSummaryCard" class="hidden bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-3xl p-8 text-center shadow-xl space-y-4 animate-pop">
+        <div class="text-5xl">🏆</div>
+        <h3 class="text-2xl sm:text-3xl font-extrabold">Revision Set Completed!</h3>
+        <p id="quizScoreSummaryText" class="text-emerald-50 max-w-lg mx-auto text-sm sm:text-base font-medium">
+          Awesome job! You reviewed all questions in this set.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="restartCurrentQuiz()" class="px-6 py-3 rounded-2xl bg-white text-emerald-700 font-extrabold text-sm shadow-md hover:bg-emerald-50 transition cursor-pointer">
+            🔄 Practice Again
+          </button>
+          <button onclick="setStudyMode('flashcards')" class="px-6 py-3 rounded-2xl bg-emerald-800/50 hover:bg-emerald-800/70 text-white font-bold text-sm border border-white/25 transition cursor-pointer">
+            🃏 Review Flashcards
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 2: SMART 3D FLASHCARDS                                           -->
+    <!-- ===================================================================== -->
+    <section id="view-flashcards" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 px-5 py-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+        <span class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
+          🃏 Click card or press Space to flip • Use ← / → arrow keys to navigate
+        </span>
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+            Card <span id="fcCurrentNum">1</span> / <span id="fcTotalNum">54</span>
+          </span>
+          <button onclick="shuffleCurrentDeck()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition cursor-pointer">
+            🔀 Shuffle
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div class="perspective-1000 max-w-3xl mx-auto">
+        <div id="flashcardInner" onclick="flipFlashcard()" class="relative w-full min-h-[360px] sm:min-h-[400px] transition-transform duration-500 transform-style-3d cursor-pointer">
+          
+          <!-- FRONT OF CARD -->
+          <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border-2 border-indigo-100 dark:border-slate-800 shadow-xl flex flex-col justify-between overflow-y-auto">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fcFrontBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                Q1 • Multiple Choice
+              </span>
+              <span id="fcFrontLesson" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                U2 L3
+              </span>
+            </div>
+
+            <div class="my-auto py-4 text-center space-y-4">
+              <h3 id="fcQuestionText" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                Question text
+              </h3>
+              <div id="fcFigureContainer" class="hidden max-w-md mx-auto p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"></div>
+            </div>
+
+            <div class="text-center text-xs font-bold text-indigo-500 uppercase tracking-wider">
+              Tap anywhere to reveal answer ↻
+            </div>
+          </div>
+
+          <!-- BACK OF CARD -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between overflow-y-auto">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/20">
+                ✓ Official Answer Key
+              </span>
+              <span id="fcBackLesson" class="text-xs font-bold text-indigo-200">
+                U2 L3
+              </span>
+            </div>
+
+            <div class="my-auto py-6 text-center space-y-4">
+              <div class="inline-block px-4 py-1.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-xs font-bold uppercase tracking-wider">
+                Correct Answer
+              </div>
+              <h3 id="fcAnswerText" class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+                Answer text
+              </h3>
+              <p id="fcExplanationText" class="text-sm text-indigo-100 max-w-lg mx-auto leading-relaxed">
+                Explanation
+              </p>
+            </div>
+
+            <div class="text-center text-xs font-bold text-indigo-200 uppercase tracking-wider">
+              Tap to flip back ↺
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Flashcard Navigation -->
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-4 pt-2">
+        <button onclick="prevFlashcard()" class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-sm shadow-xs transition cursor-pointer">
+          ← Previous Card
+        </button>
+        <button onclick="flipFlashcard()" class="px-6 py-3 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-extrabold text-sm hover:bg-indigo-200 dark:hover:bg-indigo-900 transition cursor-pointer">
+          🔄 Flip Card
+        </button>
+        <button onclick="nextFlashcard()" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition cursor-pointer">
+          Next Card →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 3: FULL ANSWER SHEET & QUESTION BANK                             -->
+    <!-- ===================================================================== -->
+    <section id="view-bank" class="hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg">Full Answer Sheet &amp; Revision Bank</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Search any keyword (e.g., <code class="font-mono text-indigo-500">&lt;form&gt;</code>, <code class="font-mono text-indigo-500">@media</code>, <code class="font-mono text-indigo-500">NFC</code>, <code class="font-mono text-indigo-500">2FA</code>, <code class="font-mono text-indigo-500">CIA</code>) or toggle answers.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="text" id="bankSearchInput" oninput="renderBankView()" placeholder="Search 54 questions..." class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-60" />
+          <button onclick="toggleAllBankAnswers()" id="toggleAnswersBtn" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold whitespace-nowrap cursor-pointer hover:bg-indigo-700 transition">
+            👁️ Hide Answers
+          </button>
+        </div>
+      </div>
+
+      <div id="bankListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically with safe HTML escaping -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xs py-5 mt-10">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p><strong>Delta International School</strong> • Grade 9 ICT First Semester Final Exam Revision (2026–2027)</p>
+      <p>Best of luck on your Grade 9 ICT Final Exam! 🌟</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & COMPLETE 54-QUESTION DATABASE                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. HTML ESCAPE HELPER (Ensures <form>, <fieldset>, <head>, <input> render safely)
+    // -------------------------------------------------------------------------
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. CUSTOM CLEAN VISUAL DIAGRAMS FOR THE 3 EXAM FIGURES
+    // -------------------------------------------------------------------------
+    const VISUAL_FIGURES = {
+      // Figure 1: HTML Code Preview (Q1)
+      fig1_html_form: `
+        <div class="w-full max-w-lg rounded-2xl border-2 border-slate-800 dark:border-indigo-400/50 bg-white dark:bg-slate-900 p-5 shadow-xs text-left">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-indigo-300 tracking-tight">HTML Code Preview:</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">index.html</span>
+          </div>
+          <pre class="font-mono text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-100 overflow-x-auto bg-slate-50 dark:bg-slate-950 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800"><code>&lt;<span class="text-indigo-600 dark:text-indigo-400 font-bold">form</span> <span class="text-emerald-600 dark:text-emerald-400 font-bold">action</span>=<span class="text-amber-600 dark:text-amber-300">"/submit_data.php"</span>&gt;
+  &lt;<span class="text-indigo-600 dark:text-indigo-400 font-bold">label</span>&gt;Password:&lt;/<span class="text-indigo-600 dark:text-indigo-400 font-bold">label</span>&gt;
+  &lt;<span class="text-indigo-600 dark:text-indigo-400 font-bold">input</span> <span class="text-emerald-600 dark:text-emerald-400 font-bold">type</span>=<span class="text-amber-600 dark:text-amber-300">"password"</span> <span class="text-emerald-600 dark:text-emerald-400 font-bold">placeholder</span>=<span class="text-amber-600 dark:text-amber-300">"Enter password"</span>&gt;
+&lt;/<span class="text-indigo-600 dark:text-indigo-400 font-bold">form</span>&gt;</code></pre>
+        </div>
+      `,
+
+      // Figure 2: CSS Rule Structure (Q4)
+      fig2_css_rule: `
+        <svg viewBox="0 0 540 165" class="w-full max-w-lg h-auto mx-auto select-none">
+          <rect width="540" height="165" rx="14" fill="#ffffff" />
+          <text x="270" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14.5" fill="#1e293b">CSS Rule Structure</text>
+
+          <!-- Selector Box: h1 -->
+          <rect x="42" y="46" width="92" height="54" rx="10" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.2" />
+          <text x="88" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="18" fill="#1e3a8a">h1</text>
+
+          <!-- Opening Curly Brace -->
+          <text x="154" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="24" fill="#475569">{</text>
+
+          <!-- Property Box: color -->
+          <rect x="174" y="46" width="134" height="54" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2" />
+          <text x="241" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="17" fill="#15803d">color</text>
+
+          <!-- Colon -->
+          <text x="325" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="24" fill="#475569">:</text>
+
+          <!-- Value Box: blue; -->
+          <rect x="342" y="46" width="134" height="54" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2.2" />
+          <text x="409" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="17" fill="#c2410c">blue;</text>
+
+          <!-- Closing Curly Brace -->
+          <text x="496" y="81" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="24" fill="#475569">}</text>
+
+          <!-- Red Arrow pointing up to h1 with ? -->
+          <line x1="88" y1="128" x2="88" y2="107" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" />
+          <polygon points="82,111 94,111 88,101" fill="#dc2626" />
+          <text x="88" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#dc2626">?</text>
+
+          <!-- Property & Value Labels -->
+          <text x="241" y="143" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#15803d">Property</text>
+          <text x="409" y="143" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#c2410c">Value</text>
+        </svg>
+      `,
+
+      // Figure 3: @media (max-width: 600px) Breakpoint Diagram (Q6)
+      fig3_media_query: `
+        <svg viewBox="0 0 540 195" class="w-full max-w-lg h-auto mx-auto select-none">
+          <rect width="540" height="195" rx="14" fill="#ffffff" />
+          <text x="270" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="15" fill="#1e293b">@media (max-width: 600px)</text>
+
+          <!-- Desktop Screen Box -->
+          <rect x="28" y="48" width="205" height="96" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.4" />
+          <text x="130" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#1e3a8a">Desktop Screen</text>
+          <text x="130" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="12" fill="#334155">(e.g. 1200px wide)</text>
+          <text x="130" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="12" fill="#475569">Width &gt; 600px</text>
+
+          <!-- Red Dashed Breakpoint Line -->
+          <line x1="286" y1="42" x2="286" y2="152" stroke="#dc2626" stroke-width="2.8" stroke-dasharray="7,6" />
+          <text x="286" y="176" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#dc2626">600px Breakpoint</text>
+
+          <!-- Green Mobile Box -->
+          <rect x="366" y="42" width="112" height="106" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.8" />
+          <text x="422" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13.5" fill="#15803d">Mobile</text>
+          <text x="422" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="12.5" fill="#15803d">(&lt;= 600px)</text>
+          <text x="422" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="12.5" fill="#15803d">Rule Applied!</text>
+        </svg>
+      `
+    };
+
+    // -------------------------------------------------------------------------
+    // 3. COMPLETE UNIFIED GRADE 9 QUESTION BANK (ALL 54 QUESTIONS: Q1 - Q54)
+    // -------------------------------------------------------------------------
+    const ALL_QUESTIONS = [
+      // ==================== MULTIPLE CHOICE (Q1 - Q30) ====================
+      {
+        id: "Q-1", globalNum: "Q1", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U2 L3: Creating a Form with HTML",
+        question: "Which attribute in the <form> tag specifies the URL where form data is sent?",
+        figure: "fig1_html_form",
+        options: [
+          "a. method",
+          "b. target",
+          "c. action",
+          "d. href"
+        ],
+        correctIndex: 2,
+        explanation: "The action attribute (e.g., action=\"/submit_data.php\") specifies the server URL where the submitted form data is sent."
+      },
+      {
+        id: "Q-2", globalNum: "Q2", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U2 L3: Creating a Form with HTML",
+        question: "Which HTML tag is used to group related fields together within a form?",
+        options: [
+          "a. <fieldset>",
+          "b. <legend>",
+          "c. <group>",
+          "d. <section>"
+        ],
+        correctIndex: 0,
+        explanation: "The <fieldset> tag draws a box around related form inputs to organize them logically; <legend> provides its caption."
+      },
+      {
+        id: "Q-3", globalNum: "Q3", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U2 L4: Styling a Website with CSS",
+        question: "In which section of an HTML document are internal CSS styles located?",
+        options: [
+          "a. <head>",
+          "b. <body>",
+          "c. <footer>",
+          "d. <form>"
+        ],
+        correctIndex: 0,
+        explanation: "Internal CSS is placed inside a <style> tag within the <head> section of an HTML document."
+      },
+      {
+        id: "Q-4", globalNum: "Q4", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U2 L4: Styling a Website with CSS",
+        question: "Which selector styles all elements with a specific class in CSS?",
+        figure: "fig2_css_rule",
+        options: [
+          "a. Type selector",
+          "b. Class selector",
+          "c. ID selector",
+          "d. Group selector"
+        ],
+        correctIndex: 1,
+        explanation: "A Class selector (written with a dot prefix, e.g., .card) targets and styles all HTML elements sharing that class attribute."
+      },
+      {
+        id: "Q-5", globalNum: "Q5", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U2 L5: Creating a Responsive Website",
+        question: "Where can media queries be placed?",
+        options: [
+          "a. HTML files only",
+          "b. External CSS only",
+          "c. HTML and CSS files",
+          "d. JavaScript only"
+        ],
+        correctIndex: 2,
+        explanation: "CSS media queries (@media) can be written inside external CSS files or inside <style> tags / media attributes in HTML files."
+      },
+      {
+        id: "Q-6", globalNum: "Q6", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U2 L5: Creating a Responsive Website",
+        question: "When is @media (max-width: 600px) applied?",
+        figure: "fig3_media_query",
+        options: [
+          "a. Width > 600px",
+          "b. Width <= 600px",
+          "c. Always applied",
+          "d. Never applied"
+        ],
+        correctIndex: 1,
+        explanation: "max-width: 600px means the CSS rules inside the block apply whenever the viewport width is 600 pixels or narrower (Width <= 600px)."
+      },
+      {
+        id: "Q-7", globalNum: "Q7", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L1: E-Commerce",
+        question: "Which of the following is considered a virtual good?",
+        options: [
+          "a. Digital e-book",
+          "b. Printed textbook",
+          "c. Shipped laptop",
+          "d. Mobile phone"
+        ],
+        correctIndex: 0,
+        explanation: "A digital e-book is an intangible product delivered electronically over the Internet, making it a virtual good."
+      },
+      {
+        id: "Q-8", globalNum: "Q8", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L1: E-Commerce",
+        question: "What is the main feature of the B2B e-commerce model?",
+        options: [
+          "a. Company to consumer",
+          "b. Company to company",
+          "c. Consumer to consumer",
+          "d. Consumer to company"
+        ],
+        correctIndex: 1,
+        explanation: "B2B (Business-to-Business) involves commercial transactions conducted directly between one company and another company."
+      },
+      {
+        id: "Q-9", globalNum: "Q9", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L2: Online Transactions",
+        question: "What is the process of promoting a brand through online products called?",
+        options: [
+          "a. Inventory management",
+          "b. Digital distribution",
+          "c. EDI",
+          "d. E-marketing"
+        ],
+        correctIndex: 3,
+        explanation: "E-marketing (electronic marketing) is the promotion of brands, products, and services using digital channels and the Internet."
+      },
+      {
+        id: "Q-10", globalNum: "Q10", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L2: Online Transactions",
+        question: "Which technology is used for mobile contactless payments?",
+        options: [
+          "a. Wi-Fi",
+          "b. EFT",
+          "c. NFC",
+          "d. Bluetooth"
+        ],
+        correctIndex: 2,
+        explanation: "NFC (Near Field Communication) enables short-range wireless tap-to-pay transactions between smartphones/cards and POS terminals."
+      },
+      {
+        id: "Q-11", globalNum: "Q11", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L3: Information Security",
+        question: "Which of the following is an example of a security breach?",
+        options: [
+          "a. Sharing passwords",
+          "b. Using 2FA",
+          "c. Encrypting data",
+          "d. Strong passwords"
+        ],
+        correctIndex: 0,
+        explanation: "Sharing passwords compromises account confidentiality and exposes systems to unauthorized access (a security breach)."
+      },
+      {
+        id: "Q-12", globalNum: "Q12", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L3: Information Security",
+        question: "Which of the following is a sign of phishing?",
+        options: [
+          "a. Bank receipt",
+          "b. Unexpected email asking for data",
+          "c. OTP code",
+          "d. OS update"
+        ],
+        correctIndex: 1,
+        explanation: "Phishing attacks commonly use unexpected or urgent emails pretending to be trusted organizations to trick users into revealing sensitive data."
+      },
+      {
+        id: "Q-13", globalNum: "Q13", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L4: Personal & Computer Security",
+        question: "Which information is unsafe to share publicly online?",
+        options: [
+          "a. News opinion",
+          "b. Full home address",
+          "c. Product review",
+          "d. Book rating"
+        ],
+        correctIndex: 1,
+        explanation: "Sharing your full home address publicly puts your personal safety and privacy at risk of stalking or identity theft."
+      },
+      {
+        id: "Q-14", globalNum: "Q14", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L4: Personal & Computer Security",
+        question: "What is the main purpose of two-factor authentication (2FA)?",
+        options: [
+          "a. Faster login",
+          "b. Fewer passwords",
+          "c. Extra security layer",
+          "d. Share passwords"
+        ],
+        correctIndex: 2,
+        explanation: "2FA adds an extra security layer beyond just a password (such as a one-time code or biometric check) to protect accounts."
+      },
+      {
+        id: "Q-15", globalNum: "Q15", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L5: Digital Footprint & Internet Security",
+        question: "Which of the following creates a passive digital footprint?",
+        options: [
+          "a. Posting on a blog",
+          "b. Browser cookies",
+          "c. Updating status",
+          "d. Sending an email"
+        ],
+        correctIndex: 1,
+        explanation: "Browser cookies automatically collect browsing data in the background without active posting by the user, creating a passive digital footprint."
+      },
+      {
+        id: "Q-16", globalNum: "Q16", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U2 L3: Creating a Form with HTML",
+        question: "What is the primary purpose of an HTML form?",
+        options: [
+          "A. To create animations on a web page",
+          "B. To collect data from users through input fields",
+          "C. To apply styles to web page elements",
+          "D. To link external JavaScript files"
+        ],
+        correctIndex: 1,
+        explanation: "HTML forms (<form>) are designed to collect user input (text, passwords, choices) and submit it for processing."
+      },
+      {
+        id: "Q-17", globalNum: "Q17", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U2 L3: Creating a Form with HTML",
+        question: "What is the purpose of the placeholder attribute in HTML form fields?",
+        options: [
+          "A. It sets the maximum length of input",
+          "B. It defines default hint text to guide the user",
+          "C. It makes the input field mandatory",
+          "D. It submits form data automatically"
+        ],
+        correctIndex: 1,
+        explanation: "The placeholder attribute displays short hint text inside an empty input box to show the user what format or value to enter."
+      },
+      {
+        id: "Q-18", globalNum: "Q18", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U2 L4: Styling a Website with CSS",
+        question: "Why are external stylesheets recommended for larger website projects?",
+        options: [
+          "A. They style only one element at a time",
+          "B. They apply inline styles directly to elements",
+          "C. They help maintain consistency across pages",
+          "D. They cannot be overridden by other styles"
+        ],
+        correctIndex: 2,
+        explanation: "Linking a single external .css file across multiple HTML pages keeps design consistent and makes site-wide updates fast and easy."
+      },
+      {
+        id: "Q-19", globalNum: "Q19", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U2 L4: Styling a Website with CSS",
+        question: "In a CSS rule, what is the purpose of the selector?",
+        options: [
+          "A. To specify the value for a property",
+          "B. To identify the HTML elements to be styled",
+          "C. To define the layout of the web page",
+          "D. To set the syntax for writing CSS rules"
+        ],
+        correctIndex: 1,
+        explanation: "The CSS selector (such as h1, .btn, or #header) identifies which HTML elements the declaration block will style."
+      },
+      {
+        id: "Q-20", globalNum: "Q20", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U2 L5: Creating a Responsive Website",
+        question: "What is the primary purpose of responsive web design?",
+        options: [
+          "A. To create separate websites for each device",
+          "B. To adapt layout and content to screen sizes",
+          "C. To design websites only for desktops",
+          "D. To focus only on user interaction"
+        ],
+        correctIndex: 1,
+        explanation: "Responsive web design uses flexible grids, images, and media queries so a single website adapts smoothly to phones, tablets, and desktops."
+      },
+      {
+        id: "Q-21", globalNum: "Q21", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U2 L5: Creating a Responsive Website",
+        question: "What happens if a web page lacks a viewport meta tag?",
+        options: [
+          "A. It will fit perfectly on mobile devices",
+          "B. It displays like desktop and requires zooming",
+          "C. It scales automatically to device width",
+          "D. It will not load and shows an error"
+        ],
+        correctIndex: 1,
+        explanation: "Without <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">, mobile browsers render the page at desktop width, forcing users to zoom in."
+      },
+      {
+        id: "Q-22", globalNum: "Q22", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L1: E-Commerce",
+        question: "What does Amazon's platform allow consumers to do?",
+        options: [
+          "A. Trade products exclusively with banks",
+          "B. Sell products directly to other consumers",
+          "C. Exchange goods only between factories",
+          "D. None of the above"
+        ],
+        correctIndex: 1,
+        explanation: "Alongside B2C retail, Amazon's marketplace enables individual consumers/sellers to list and sell products directly to other consumers (C2C)."
+      },
+      {
+        id: "Q-23", globalNum: "Q23", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L1: E-Commerce",
+        question: "Which e-commerce model involves transactions between companies and consumers?",
+        options: [
+          "A. Business-to-Business (B2B)",
+          "B. Business-to-Consumer (B2C)",
+          "C. Consumer-to-Consumer (C2C)",
+          "D. Electronic Data Interchange (EDI)"
+        ],
+        correctIndex: 1,
+        explanation: "Business-to-Consumer (B2C) describes online stores where businesses sell goods or services directly to individual shoppers."
+      },
+      {
+        id: "Q-24", globalNum: "Q24", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L2: Online Transactions",
+        question: "Which of the following ensures the security of a payment in an online transaction?",
+        options: [
+          "A. Electronic Data Interchange (EDI)",
+          "B. A Point of Sale (POS) device",
+          "C. An encryption protocol",
+          "D. Delivery tracking services"
+        ],
+        correctIndex: 2,
+        explanation: "Encryption protocols (such as TLS/HTTPS) scramble sensitive payment details so attackers cannot intercept or read them."
+      },
+      {
+        id: "Q-25", globalNum: "Q25", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L2: Online Transactions",
+        question: "What does the padlock icon in a web browser address bar indicate?",
+        options: [
+          "A. Communications are encrypted securely",
+          "B. The website is completely offline",
+          "C. The page uses no CSS styling",
+          "D. The user's password is saved publicly"
+        ],
+        correctIndex: 0,
+        explanation: "The padlock icon confirms the site uses HTTPS/TLS encryption so data sent between your browser and the server is encrypted."
+      },
+      {
+        id: "Q-26", globalNum: "Q26", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L3: Information Security",
+        question: "Which of the following is an example of identity theft?",
+        options: [
+          "A. Using two-factor authentication",
+          "B. Recording public weather data",
+          "C. Buying products with a stolen credit card",
+          "D. Updating your antivirus software"
+        ],
+        correctIndex: 2,
+        explanation: "Using someone else's stolen credit card or personal credentials to make purchases or commit fraud is identity theft."
+      },
+      {
+        id: "Q-27", globalNum: "Q27", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L3: Information Security",
+        question: "Which statement best describes cybercrime?",
+        options: [
+          "A. Using computers for illegal acts like data breaches",
+          "B. Organizing notes in OneNote",
+          "C. Applying consistent CSS across pages",
+          "D. Shopping securely with an e-wallet"
+        ],
+        correctIndex: 0,
+        explanation: "Cybercrime encompasses illegal activities carried out using computers or networks, such as hacking, phishing, and data breaches."
+      },
+      {
+        id: "Q-28", globalNum: "Q28", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L4: Personal & Computer Security",
+        question: "Which of the following is a recommended method for preventing identity theft?",
+        options: [
+          "A. Sharing personal data on public forums",
+          "B. Using weak passwords easy to guess",
+          "C. Using the same password everywhere",
+          "D. Enabling two-factor authentication (2FA)"
+        ],
+        correctIndex: 3,
+        explanation: "Enabling two-factor authentication (2FA) significantly reduces the risk of account takeover even if a password is leaked."
+      },
+      {
+        id: "Q-29", globalNum: "Q29", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L4: Personal & Computer Security",
+        question: "If someone else uses your private social media account without permission, it is an example of:",
+        options: [
+          "A. Passive digital footprint",
+          "B. Identity theft",
+          "C. Responsive design",
+          "D. Electronic marketing"
+        ],
+        correctIndex: 1,
+        explanation: "Unauthorized takeover and impersonation of another person's private online account is a form of identity theft."
+      },
+      {
+        id: "Q-30", globalNum: "Q30", section: "MCQ", sectionTitle: "Multiple Choice",
+        marks: "1 Mark", lesson: "U3 L5: Digital Footprint & Security",
+        question: "Which of the following is an example of an active digital footprint?",
+        options: [
+          "A. A website tracking your location",
+          "B. Comments made on a social media post",
+          "C. Cookies stored in a device",
+          "D. Web pages saved in Favorites"
+        ],
+        correctIndex: 1,
+        explanation: "An active digital footprint consists of data you intentionally share or publish online, such as posting comments or uploading photos."
+      },
+
+      // ==================== TRUE / FALSE (Q31 - Q40) ====================
+      {
+        id: "Q-31", globalNum: "Q31", section: "TF", sectionTitle: "True / False",
+        marks: "0.5 Mark", lesson: "U3 L1: E-Commerce",
+        question: "eBay is an example of a Business-to-Business (B2B) model.",
+        options: ["A. True", "B. False"],
+        correctIndex: 1,
+        explanation: "False — eBay is primarily an example of a Consumer-to-Consumer (C2C) online marketplace where individuals buy and sell to each other."
+      },
+      {
+        id: "Q-32", globalNum: "Q32", section: "TF", sectionTitle: "True / False",
+        marks: "0.5 Mark", lesson: "U3 L2: Online Transactions",
+        question: "An e-wallet can store multiple payment methods securely.",
+        options: ["A. True", "B. False"],
+        correctIndex: 0,
+        explanation: "True — Digital e-wallets (like Apple Pay, Google Pay, or PayPal) securely store multiple credit/debit cards and bank accounts using encryption."
+      },
+      {
+        id: "Q-33", globalNum: "Q33", section: "TF", sectionTitle: "True / False",
+        marks: "0.5 Mark", lesson: "U3 L3: Information Security",
+        question: "Using the same password across multiple accounts increases security.",
+        options: ["A. True", "B. False"],
+        correctIndex: 1,
+        explanation: "False — Reusing the same password decreases security because if one account is breached, attackers can access all your other accounts."
+      },
+      {
+        id: "Q-34", globalNum: "Q34", section: "TF", sectionTitle: "True / False",
+        marks: "0.5 Mark", lesson: "U3 L4: Personal & Computer Security",
+        question: "Using strong passwords helps protect personal information online.",
+        options: ["A. True", "B. False"],
+        correctIndex: 0,
+        explanation: "True — Strong, unique passwords combining uppercase, lowercase, numbers, and symbols resist guessing and brute-force attacks."
+      },
+      {
+        id: "Q-35", globalNum: "Q35", section: "TF", sectionTitle: "True / False",
+        marks: "0.5 Mark", lesson: "U3 L5: Digital Footprint & Internet Security",
+        question: "Deleting browsing history removes all traces of your digital footprint.",
+        options: ["A. True", "B. False"],
+        correctIndex: 1,
+        explanation: "False — Clearing local browser history only removes records on your device; server logs, ISP records, and public posts remain online."
+      },
+      {
+        id: "Q-36", globalNum: "Q36", section: "TF", sectionTitle: "True / False",
+        marks: "0.5 Mark", lesson: "U3 L1: E-Commerce",
+        question: "E-commerce includes only the commercial transactions of digital goods over the Internet.",
+        options: ["A. True", "B. False"],
+        correctIndex: 1,
+        explanation: "False — E-commerce includes both physical goods (like clothes and electronics) and digital/virtual goods and services bought online."
+      },
+      {
+        id: "Q-37", globalNum: "Q37", section: "TF", sectionTitle: "True / False",
+        marks: "0.5 Mark", lesson: "U3 L2: Online Transactions",
+        question: "Electronic payments are limited to credit and debit cards only.",
+        options: ["A. True", "B. False"],
+        correctIndex: 1,
+        explanation: "False — Electronic payments also include e-wallets, bank transfers (EFT), mobile NFC payments, and prepaid digital cards."
+      },
+      {
+        id: "Q-38", globalNum: "Q38", section: "TF", sectionTitle: "True / False",
+        marks: "0.5 Mark", lesson: "U3 L3: Information Security",
+        question: "In the CIA Triad, availability refers to ensuring that only authorized users have access to data.",
+        options: ["A. True", "B. False"],
+        correctIndex: 1,
+        explanation: "False — Ensuring only authorized users can access data is Confidentiality; Availability ensures systems and data are accessible whenever needed."
+      },
+      {
+        id: "Q-39", globalNum: "Q39", section: "TF", sectionTitle: "True / False",
+        marks: "0.5 Mark", lesson: "U3 L4: Personal & Computer Security",
+        question: "Sharing personal information on social media is safe as long as you have two-factor authentication.",
+        options: ["A. True", "B. False"],
+        correctIndex: 1,
+        explanation: "False — Even with 2FA enabled, publicly posted personal details (like address, phone number, or birth date) can be exploited by scammers."
+      },
+      {
+        id: "Q-40", globalNum: "Q40", section: "TF", sectionTitle: "True / False",
+        marks: "0.5 Mark", lesson: "U3 L5: Digital Footprint & Security",
+        question: "Windows Defender SmartScreen protects against malicious files on internal network websites.",
+        options: ["A. True", "B. False"],
+        correctIndex: 1,
+        explanation: "False — Windows Defender SmartScreen protects against phishing and malicious downloads from external Internet websites, not internal intranet sites."
+      },
+
+      // ==================== MATCHING (Q41 - Q50) ====================
+      {
+        id: "Q-41", globalNum: "Q41", section: "MATCH", sectionTitle: "Matching",
+        marks: "0.5 Mark", lesson: "U2 L3: Creating a Form with HTML",
+        question: "Match Column A: <input type=\"password\">",
+        options: [
+          "A. Styles based on screen size",
+          "B. Hides entered text with symbols",
+          "C. Sends data automatically on load",
+          "D. Uses name, RGB, or hex code"
+        ],
+        correctIndex: 1,
+        explanation: "<input type=\"password\"> masks typed characters with dots or asterisks so onlookers cannot read sensitive passwords."
+      },
+      {
+        id: "Q-42", globalNum: "Q42", section: "MATCH", sectionTitle: "Matching",
+        marks: "0.5 Mark", lesson: "U2 L4: Styling a Website with CSS",
+        question: "Match Column A: color (CSS property)",
+        options: [
+          "A. Styles based on screen size",
+          "B. Hides entered text with symbols",
+          "C. Sends data automatically on load",
+          "D. Uses name, RGB, or hex code"
+        ],
+        correctIndex: 3,
+        explanation: "The CSS color property sets text color and accepts values written as a color name (blue), RGB value, or hexadecimal code (#0000ff)."
+      },
+      {
+        id: "Q-43", globalNum: "Q43", section: "MATCH", sectionTitle: "Matching",
+        marks: "0.5 Mark", lesson: "U2 L5: Creating a Responsive Website",
+        question: "Match Column A: Media Query",
+        options: [
+          "A. Styles based on screen size",
+          "B. Hides entered text with symbols",
+          "C. Sends data automatically on load",
+          "D. Uses name, RGB, or hex code"
+        ],
+        correctIndex: 0,
+        explanation: "A CSS Media Query applies conditional styling rules based on device characteristics like screen width, height, or orientation."
+      },
+      {
+        id: "Q-44", globalNum: "Q44", section: "MATCH", sectionTitle: "Matching",
+        marks: "0.5 Mark", lesson: "U3 L4: Personal & Computer Security",
+        question: "Match Column A: Two-Factor Authentication (2FA)",
+        options: [
+          "A. Stores IP address & visit time",
+          "B. Deletes browsing cookies",
+          "C. Adds an extra security step at login"
+        ],
+        correctIndex: 2,
+        explanation: "Two-Factor Authentication (2FA) requires a second verification factor (such as an SMS/app code) as an extra security step at login."
+      },
+      {
+        id: "Q-45", globalNum: "Q45", section: "MATCH", sectionTitle: "Matching",
+        marks: "0.5 Mark", lesson: "U3 L5: Digital Footprint & Internet Security",
+        question: "Match Column A: Server Logs",
+        options: [
+          "A. Stores IP address & visit time",
+          "B. Deletes browsing cookies",
+          "C. Adds an extra security step at login"
+        ],
+        correctIndex: 0,
+        explanation: "Web server logs automatically record visitor details such as your IP address, requested pages, and exact visit time."
+      },
+      {
+        id: "Q-46", globalNum: "Q46", section: "MATCH", sectionTitle: "Matching",
+        marks: "0.5 Mark", lesson: "U2 L3: Creating a Form with HTML",
+        question: "Match Column A: <fieldset>",
+        options: [
+          "A. Applies styles for screens 800px wide or smaller",
+          "B. Groups related fields together within a form",
+          "C. Tracks IP address and visit time in server logs",
+          "D. Styles all elements that share a specific class"
+        ],
+        correctIndex: 1,
+        explanation: "The <fieldset> HTML element groups related inputs and labels together inside a form."
+      },
+      {
+        id: "Q-47", globalNum: "Q47", section: "MATCH", sectionTitle: "Matching",
+        marks: "0.5 Mark", lesson: "U2 L4: Styling a Website with CSS",
+        question: "Match Column A: Class selector",
+        options: [
+          "A. Applies styles for screens 800px wide or smaller",
+          "B. Groups related fields together within a form",
+          "C. Tracks IP address and visit time in server logs",
+          "D. Styles all elements that share a specific class"
+        ],
+        correctIndex: 3,
+        explanation: "A CSS class selector (.classname) selects and styles all HTML elements that share that specific class attribute."
+      },
+      {
+        id: "Q-48", globalNum: "Q48", section: "MATCH", sectionTitle: "Matching",
+        marks: "0.5 Mark", lesson: "U2 L5: Creating a Responsive Website",
+        question: "Match Column A: @media (max-width: 800px)",
+        options: [
+          "A. Applies styles for screens 800px wide or smaller",
+          "B. Groups related fields together within a form",
+          "C. Tracks IP address and visit time in server logs",
+          "D. Styles all elements that share a specific class"
+        ],
+        correctIndex: 0,
+        explanation: "@media (max-width: 800px) targets viewports whose width is 800px or smaller."
+      },
+      {
+        id: "Q-49", globalNum: "Q49", section: "MATCH", sectionTitle: "Matching",
+        marks: "0.5 Mark", lesson: "U3 L2: Online Transactions",
+        question: "Match Column A: Transport Layer Security (TLS)",
+        options: [
+          "A. Data collected passively (e.g. location access)",
+          "B. Deletes all browsing history permanently",
+          "C. Encryption method protecting online transactions"
+        ],
+        correctIndex: 2,
+        explanation: "Transport Layer Security (TLS) is the cryptographic protocol that encrypts data and protects online transactions over HTTPS."
+      },
+      {
+        id: "Q-50", globalNum: "Q50", section: "MATCH", sectionTitle: "Matching",
+        marks: "0.5 Mark", lesson: "U3 L5: Digital Footprint & Security",
+        question: "Match Column A: Passive digital footprint",
+        options: [
+          "A. Data collected passively (e.g. location access)",
+          "B. Deletes all browsing history permanently",
+          "C. Encryption method protecting online transactions"
+        ],
+        correctIndex: 0,
+        explanation: "A passive digital footprint is information gathered about you automatically without active posting, such as IP tracking, cookies, or location access."
+      },
+
+      // ==================== BONUS QUESTIONS (Q51 - Q54) ====================
+      {
+        id: "Q-51", globalNum: "Q51", section: "BONUS", sectionTitle: "Bonus Questions",
+        marks: "+0.5 Bonus Mark", lesson: "U2 L5: Creating a Responsive Website",
+        question: "BONUS: Which CSS media query applies styles on screens 600px wide or smaller?",
+        options: [
+          "a. @media (min-width: 600px)",
+          "b. @media (max-width: 600px)",
+          "c. @media (width: 800px)",
+          "d. @media (screen: small)"
+        ],
+        correctIndex: 1,
+        explanation: "@media (max-width: 600px) sets an upper threshold of 600px, applying styles on all screens 600px wide or smaller."
+      },
+      {
+        id: "Q-52", globalNum: "Q52", section: "BONUS", sectionTitle: "Bonus Questions",
+        marks: "+0.5 Bonus Mark", lesson: "U3 L3: Information Security",
+        question: "BONUS: Which of the following represents the three pillars of the CIA Triad?",
+        options: [
+          "a. Control, Internet, Access",
+          "b. Confidentiality, Integrity, Availability",
+          "c. Cyber, Identity, Authentication",
+          "d. Cookies, IP, Antivirus"
+        ],
+        correctIndex: 1,
+        explanation: "The CIA Triad stands for Confidentiality (privacy), Integrity (accuracy/trustworthiness), and Availability (reliable access)."
+      },
+      {
+        id: "Q-53", globalNum: "Q53", section: "BONUS", sectionTitle: "Bonus Questions",
+        marks: "+0.5 Bonus Mark", lesson: "U2 L5: Creating a Responsive Website",
+        question: "BONUS: What is the primary purpose of a CSS media query?",
+        options: [
+          "A. To load extra HTML content",
+          "B. To apply styles based on screen size or resolution",
+          "C. To replace JavaScript forms",
+          "D. To encrypt user passwords"
+        ],
+        correctIndex: 1,
+        explanation: "CSS media queries detect device screen size, resolution, or orientation to apply tailored responsive styles."
+      },
+      {
+        id: "Q-54", globalNum: "Q54", section: "BONUS", sectionTitle: "Bonus Questions",
+        marks: "+0.5 Bonus Mark", lesson: "U3 L3: Information Security",
+        question: "BONUS: Which three properties form the primary goal of information security (CIA Triad)?",
+        options: [
+          "A. Confidentiality, Integrity, and Availability",
+          "B. Cost, Internet, and Accuracy",
+          "C. Cybercrime, Identity, and Authentication",
+          "D. Cookies, IP address, and Access"
+        ],
+        correctIndex: 0,
+        explanation: "Confidentiality, Integrity, and Availability form the core CIA Triad model of information security."
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 4. APPLICATION STATE
+    // -------------------------------------------------------------------------
+    let state = {
+      sectionFilter: 'ALL',      // 'ALL' | 'MCQ' | 'TF' | 'MATCH' | 'BONUS'
+      studyMode: 'quiz',         // 'quiz' | 'flashcards' | 'bank'
+      currentDeck: [],
+      quizIndex: 0,
+      selectedOption: null,
+      sessionCorrect: 0,
+      sessionAttempted: 0,
+      fcIndex: 0,
+      fcFlipped: false,
+      xp: 0,
+      streak: 0,
+      masteredIds: new Set(),
+      soundEnabled: true,
+      showBankAnswers: true
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('g9_ict_revision_unified_v1'));
+      if (saved) {
+        state.xp = saved.xp || 0;
+        state.streak = saved.streak || 0;
+        state.masteredIds = new Set(saved.masteredIds || []);
+      }
+    } catch (e) {
+      console.warn('localStorage unavailable:', e);
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('g9_ict_revision_unified_v1', JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          masteredIds: Array.from(state.masteredIds)
+        }));
+      } catch (e) {}
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. WEB AUDIO API SOUND EFFECTS
+    // -------------------------------------------------------------------------
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14); // G5
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'flip') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(380, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {}
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. FILTERING & DECK MANAGEMENT
+    // -------------------------------------------------------------------------
+    function rebuildDeck(resetIndices = true) {
+      state.currentDeck = ALL_QUESTIONS.filter(q => {
+        return state.sectionFilter === 'ALL' || q.section === state.sectionFilter;
+      });
+
+      if (resetIndices) {
+        state.quizIndex = 0;
+        state.selectedOption = null;
+        state.sessionCorrect = 0;
+        state.sessionAttempted = 0;
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+      }
+
+      updateStatsHUD();
+      renderActiveView();
+    }
+
+    function setSectionFilter(sec) {
+      state.sectionFilter = sec;
+      document.querySelectorAll('.sec-pill').forEach(pill => {
+        if (pill.dataset.sec === sec) {
+          pill.className = "sec-pill px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 cursor-pointer";
+        } else {
+          pill.className = "sec-pill px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer";
+        }
+      });
+      rebuildDeck(true);
+    }
+
+    function setStudyMode(mode) {
+      state.studyMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.className = "mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60";
+      });
+      const activeBtn = document.getElementById(`mode-${mode}`);
+      if (activeBtn) {
+        activeBtn.className = "mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-emerald-600 text-white shadow-sm";
+      }
+
+      document.getElementById('view-quiz').classList.toggle('hidden', mode !== 'quiz');
+      document.getElementById('view-flashcards').classList.toggle('hidden', mode !== 'flashcards');
+      document.getElementById('view-bank').classList.toggle('hidden', mode !== 'bank');
+
+      renderActiveView();
+    }
+
+    function renderActiveView() {
+      if (state.studyMode === 'quiz') renderQuizView();
+      else if (state.studyMode === 'flashcards') renderFlashcardView();
+      else if (state.studyMode === 'bank') renderBankView();
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. QUIZ VIEW RENDERING & INTERACTION
+    // -------------------------------------------------------------------------
+    function renderQuizView() {
+      const deck = state.currentDeck;
+      const cardContainer = document.getElementById('quizCardContainer');
+      const summaryCard = document.getElementById('quizSummaryCard');
+
+      if (!deck.length) return;
+
+      if (state.quizIndex >= deck.length) {
+        cardContainer.classList.add('hidden');
+        summaryCard.classList.remove('hidden');
+        document.getElementById('quizScoreSummaryText').textContent =
+          `You completed all ${deck.length} questions in this set (${state.sessionCorrect} of ${state.sessionAttempted} answered correctly this round)!`;
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 95, spread: 75, origin: { y: 0.6 } });
+        }
+        return;
+      }
+
+      cardContainer.classList.remove('hidden');
+      summaryCard.classList.add('hidden');
+
+      const q = deck[state.quizIndex];
+
+      // Header badges
+      document.getElementById('quizBadgeNumber').textContent = q.globalNum;
+      document.getElementById('quizBadgeSection').textContent = q.sectionTitle;
+      document.getElementById('quizCurrentNum').textContent = state.quizIndex + 1;
+      document.getElementById('quizTotalNum').textContent = deck.length;
+
+      // Meta pills
+      document.getElementById('qLessonTag').textContent = q.lesson;
+      document.getElementById('qMarksTag').textContent = q.marks;
+      document.getElementById('qSolvedIndicator').classList.toggle('hidden', !state.masteredIds.has(q.id));
+
+      // Question text (textContent ensures <form>, <fieldset>, <head> display literally)
+      document.getElementById('qPromptText').textContent = q.question;
+
+      // Visual Figure
+      const figBox = document.getElementById('qFigureContainer');
+      if (q.figure && VISUAL_FIGURES[q.figure]) {
+        figBox.innerHTML = VISUAL_FIGURES[q.figure];
+        figBox.classList.remove('hidden');
+      } else {
+        figBox.innerHTML = '';
+        figBox.classList.add('hidden');
+      }
+
+      // Options
+      const optsBox = document.getElementById('qOptionsContainer');
+      optsBox.innerHTML = '';
+      optsBox.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5';
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => handleOptionSelect(idx);
+
+        let baseStyle = "w-full text-left p-4 rounded-2xl border-2 font-semibold text-sm sm:text-base transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer ";
+
+        if (state.selectedOption === null) {
+          baseStyle += "bg-slate-50/70 hover:bg-indigo-50/80 dark:bg-slate-800/60 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-slate-800 dark:text-slate-100";
+        } else {
+          if (idx === q.correctIndex) {
+            baseStyle += "bg-emerald-50 dark:bg-emerald-950/70 border-emerald-500 text-emerald-900 dark:text-emerald-200 shadow-sm";
+          } else if (idx === state.selectedOption) {
+            baseStyle += "bg-rose-50 dark:bg-rose-950/70 border-rose-500 text-rose-900 dark:text-rose-200";
+          } else {
+            baseStyle += "bg-slate-50/40 dark:bg-slate-900/40 border-slate-200/60 dark:border-slate-800 opacity-50";
+          }
+        }
+
+        btn.className = baseStyle;
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+        btn.appendChild(textSpan);
+
+        if (state.selectedOption !== null) {
+          const badge = document.createElement('span');
+          badge.className = "text-lg shrink-0";
+          if (idx === q.correctIndex) badge.textContent = "✅";
+          else if (idx === state.selectedOption) badge.textContent = "❌";
+          btn.appendChild(badge);
+        }
+
+        optsBox.appendChild(btn);
+      });
+
+      // Feedback banner
+      const fbBanner = document.getElementById('qFeedbackBanner');
+      if (state.selectedOption !== null) {
+        const isCorrect = state.selectedOption === q.correctIndex;
+        fbBanner.classList.remove('hidden');
+        fbBanner.className = isCorrect
+          ? "mt-6 p-4 rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/90 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 flex items-start gap-3 animate-pop"
+          : "mt-6 p-4 rounded-2xl border border-rose-300 dark:border-rose-800 bg-rose-50/90 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 flex items-start gap-3 animate-pop";
+
+        document.getElementById('qFeedbackIcon').textContent = isCorrect ? "🎉" : "💡";
+        document.getElementById('qFeedbackTitle').textContent = isCorrect
+          ? "Awesome! Correct Answer (+10 XP)"
+          : `Not quite! Correct Answer: ${q.options[q.correctIndex]}`;
+        document.getElementById('qFeedbackDetail').textContent = q.explanation;
+      } else {
+        fbBanner.classList.add('hidden');
+      }
+
+      // Prev / Next buttons
+      document.getElementById('btnPrevQ').disabled = state.quizIndex === 0;
+      document.getElementById('btnNextQ').textContent =
+        state.quizIndex === deck.length - 1 ? "Finish Set 🏁" : "Next Question →";
+
+      // Mini progress dots
+      const dotsBox = document.getElementById('quizDotsContainer');
+      dotsBox.innerHTML = '';
+      deck.forEach((item, i) => {
+        const dot = document.createElement('button');
+        dot.onclick = () => { state.quizIndex = i; state.selectedOption = null; renderQuizView(); };
+        const isCurrent = i === state.quizIndex;
+        const isMastered = state.masteredIds.has(item.id);
+        dot.className = `w-2.5 h-2.5 rounded-full transition-all cursor-pointer shrink-0 ${
+          isCurrent ? 'w-6 bg-indigo-600' : isMastered ? 'bg-emerald-400' : 'bg-slate-300 dark:bg-slate-700'
+        }`;
+        dot.title = `${item.globalNum}: ${item.sectionTitle}`;
+        dotsBox.appendChild(dot);
+      });
+    }
+
+    function handleOptionSelect(idx) {
+      if (state.selectedOption !== null) return;
+      state.selectedOption = idx;
+      state.sessionAttempted += 1;
+      const q = state.currentDeck[state.quizIndex];
+      const isCorrect = idx === q.correctIndex;
+
+      if (isCorrect) {
+        playSound('correct');
+        state.sessionCorrect += 1;
+        state.streak += 1;
+        state.xp += 10 + (state.streak >= 3 ? 5 : 0);
+        state.masteredIds.add(q.id);
+        if (state.streak % 5 === 0 && typeof confetti === 'function') {
+          confetti({ particleCount: 45, spread: 55, origin: { y: 0.7 } });
+        }
+      } else {
+        playSound('wrong');
+        state.streak = 0;
+      }
+
+      saveProgress();
+      updateStatsHUD();
+      renderQuizView();
+    }
+
+    function nextQuizQuestion() {
+      state.quizIndex += 1;
+      state.selectedOption = null;
+      renderQuizView();
+    }
+
+    function prevQuizQuestion() {
+      if (state.quizIndex > 0) {
+        state.quizIndex -= 1;
+        state.selectedOption = null;
+        renderQuizView();
+      }
+    }
+
+    function restartCurrentQuiz() {
+      state.quizIndex = 0;
+      state.selectedOption = null;
+      state.sessionCorrect = 0;
+      state.sessionAttempted = 0;
+      renderQuizView();
+    }
+
+    function shuffleCurrentDeck() {
+      for (let i = state.currentDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.currentDeck[i], state.currentDeck[j]] = [state.currentDeck[j], state.currentDeck[i]];
+      }
+      state.quizIndex = 0;
+      state.selectedOption = null;
+      state.sessionCorrect = 0;
+      state.sessionAttempted = 0;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderActiveView();
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. FLASHCARD VIEW RENDERING & KEYBOARD NAVIGATION
+    // -------------------------------------------------------------------------
+    function renderFlashcardView() {
+      const deck = state.currentDeck;
+      if (!deck.length) return;
+      const q = deck[state.fcIndex];
+
+      document.getElementById('fcCurrentNum').textContent = state.fcIndex + 1;
+      document.getElementById('fcTotalNum').textContent = deck.length;
+
+      const inner = document.getElementById('flashcardInner');
+      if (state.fcFlipped) inner.classList.add('rotate-y-180');
+      else inner.classList.remove('rotate-y-180');
+
+      document.getElementById('fcFrontBadge').textContent = `${q.globalNum} • ${q.sectionTitle}`;
+      document.getElementById('fcFrontLesson').textContent = q.lesson;
+      document.getElementById('fcBackLesson').textContent = `${q.globalNum} • ${q.lesson}`;
+
+      document.getElementById('fcQuestionText').textContent = q.question;
+
+      const fcFig = document.getElementById('fcFigureContainer');
+      if (q.figure && VISUAL_FIGURES[q.figure]) {
+        fcFig.innerHTML = VISUAL_FIGURES[q.figure];
+        fcFig.classList.remove('hidden');
+      } else {
+        fcFig.innerHTML = '';
+        fcFig.classList.add('hidden');
+      }
+
+      document.getElementById('fcAnswerText').textContent = q.options[q.correctIndex];
+      document.getElementById('fcExplanationText').textContent = q.explanation;
+    }
+
+    function flipFlashcard() {
+      state.fcFlipped = !state.fcFlipped;
+      playSound('flip');
+      const inner = document.getElementById('flashcardInner');
+      if (state.fcFlipped) inner.classList.add('rotate-y-180');
+      else inner.classList.remove('rotate-y-180');
+    }
+
+    function nextFlashcard() {
+      state.fcIndex = (state.fcIndex + 1) % state.currentDeck.length;
+      state.fcFlipped = false;
+      renderFlashcardView();
+    }
+
+    function prevFlashcard() {
+      state.fcIndex = (state.fcIndex - 1 + state.currentDeck.length) % state.currentDeck.length;
+      state.fcFlipped = false;
+      renderFlashcardView();
+    }
+
+    // Keyboard shortcuts for Smart Flashcards (Space to flip, Left/Right arrows to navigate)
+    document.addEventListener('keydown', (e) => {
+      if (state.studyMode !== 'flashcards') return;
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipFlashcard();
+      } else if (e.code === 'ArrowRight') {
+        nextFlashcard();
+      } else if (e.code === 'ArrowLeft') {
+        prevFlashcard();
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // 9. FULL ANSWER SHEET VIEW RENDERING (WITH HTML ESCAPING)
+    // -------------------------------------------------------------------------
+    function renderBankView() {
+      const container = document.getElementById('bankListContainer');
+      const query = (document.getElementById('bankSearchInput').value || '').toLowerCase().trim();
+
+      const filtered = state.currentDeck.filter(q => {
+        if (!query) return true;
+        return (
+          q.globalNum.toLowerCase().includes(query) ||
+          q.question.toLowerCase().includes(query) ||
+          q.options.some(o => o.toLowerCase().includes(query)) ||
+          q.lesson.toLowerCase().includes(query) ||
+          q.explanation.toLowerCase().includes(query)
+        );
+      });
+
+      container.innerHTML = '';
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 font-bold">No matching questions found.</div>`;
+        return;
+      }
+
+      filtered.forEach(q => {
+        const card = document.createElement('div');
+        card.className = "bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3";
+
+        const badge = `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">${escapeHTML(q.globalNum)} • ${escapeHTML(q.sectionTitle)}</span>`;
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          const safeOpt = escapeHTML(opt);
+          const isCorrect = idx === q.correctIndex;
+          if (state.showBankAnswers && isCorrect) {
+            return `<li class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 font-bold text-xs sm:text-sm flex items-center justify-between gap-2">
+              <span>${safeOpt}</span><span class="shrink-0">✓</span>
+            </li>`;
+          }
+          return `<li class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 text-xs sm:text-sm">${safeOpt}</li>`;
+        }).join('');
+
+        const figureHtml = (q.figure && VISUAL_FIGURES[q.figure])
+          ? `<div class="my-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex justify-center">${VISUAL_FIGURES[q.figure]}</div>`
+          : '';
+
+        const explanationHtml = state.showBankAnswers
+          ? `<p class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/40 px-3 py-2 rounded-xl border border-slate-200/60 dark:border-slate-800"><strong class="text-indigo-600 dark:text-indigo-400">Note:</strong> ${escapeHTML(q.explanation)}</p>`
+          : '';
+
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              ${badge}
+              <span class="text-[11px] font-bold text-slate-400">${escapeHTML(q.lesson)} • ${escapeHTML(q.marks)}</span>
+            </div>
+            <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${escapeHTML(q.question)}</h4>
+            ${figureHtml}
+          </div>
+          <div class="space-y-2 pt-1">
+            <ul class="space-y-1.5">${optionsHtml}</ul>
+            ${explanationHtml}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleAllBankAnswers() {
+      state.showBankAnswers = !state.showBankAnswers;
+      document.getElementById('toggleAnswersBtn').textContent = state.showBankAnswers ? '👁️ Hide Answers' : '👁️ Show Answers';
+      renderBankView();
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. HUD & UTILITY TOGGLES
+    // -------------------------------------------------------------------------
+    function updateStatsHUD() {
+      document.getElementById('xpCounter').textContent = `${state.xp} XP`;
+      document.getElementById('streakCounter').textContent = state.streak;
+
+      const total = ALL_QUESTIONS.length;
+      const solved = state.masteredIds.size;
+      const pct = Math.round((solved / total) * 100);
+
+      document.getElementById('solvedCount').textContent = solved;
+      document.getElementById('totalAvailableCount').textContent = total;
+      document.getElementById('masteryPercent').textContent = `${pct}%`;
+      document.getElementById('masteryBar').style.width = `${pct}%`;
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('soundOnIcon').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('soundOffIcon').classList.toggle('hidden', state.soundEnabled);
+    }
+
+    function resetAllProgress() {
+      state.xp = 0;
+      state.streak = 0;
+      state.masteredIds.clear();
+      state.quizIndex = 0;
+      state.selectedOption = null;
+      state.sessionCorrect = 0;
+      state.sessionAttempted = 0;
+      saveProgress();
+      updateStatsHUD();
+      renderActiveView();
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      rebuildDeck(true);
+    });
+  </script>
+</body>
+</html>
